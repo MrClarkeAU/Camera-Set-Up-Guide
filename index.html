@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Camera Setup Guide — MPA Year 11 ATAR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0b0b0d;
+  --card: #131316;
+  --card-open: #16161a;
+  --raised: #1c1c22;
+  --border: #252530;
+  --border-hi: #363644;
+  --tx: #e6e6ec;
+  --txd: #9494a8;
+  --txm: #606074;
+  --ac: #e8653a;
+  --ac2: #ff7a4a;
+  --acg: rgba(232,101,58,.15);
+  --acs: rgba(232,101,58,.07);
+  --gn: #3ad880;
+  --cy: #40c8d8;
+  --yl: #e8c840;
+  --bl: #4888e8;
+  --f: 'Outfit', sans-serif;
+  --m: 'IBM Plex Mono', monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { font-size: 15px; scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--tx);
+  font-family: var(--f);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── HEADER ── */
+.header {
+  position: sticky; top: 0; z-index: 100;
+  padding: 14px 20px;
+  background: rgba(11,11,13,.92);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+.header-inner {
+  max-width: 720px; margin: 0 auto;
+  display: flex; align-items: center; gap: 12px;
+}
+.header-icon {
+  width: 36px; height: 36px;
+  background: var(--ac); border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; flex-shrink: 0;
+  box-shadow: 0 2px 12px var(--acg);
+}
+.header h1 { font-size: 1.05rem; font-weight: 700; letter-spacing: -0.4px; line-height: 1.2; }
+.header .sub { font-size: 0.68rem; color: var(--txm); font-family: var(--m); margin-top: 2px; }
+
+
+/* ── INTRO ── */
+.intro { max-width: 720px; margin: 0 auto; padding: 24px 20px 8px; }
+.intro p { font-size: 0.86rem; line-height: 1.65; color: var(--txd); margin-bottom: 8px; }
+.intro p:last-child { margin-bottom: 0; }
+.intro strong { color: var(--tx); }
+
+/* ── AUDIO REMINDER ── */
+.audio-reminder {
+  max-width: 720px; margin: 0 auto; padding: 8px 20px 0;
+}
+.audio-box {
+  padding: 10px 14px; border-radius: 8px;
+  background: rgba(72,136,232,.05); border: 1px solid rgba(72,136,232,.12);
+  font-size: 0.78rem; line-height: 1.5; color: var(--txd);
+  display: flex; align-items: flex-start; gap: 8px;
+}
+.audio-box strong { color: var(--bl); }
+.audio-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+
+/* ── FILTERS ── */
+.filter-area { max-width: 720px; margin: 0 auto; padding: 14px 20px 6px; }
+.filter-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.filter-label { font-size: 0.68rem; color: var(--txm); font-family: var(--m); font-weight: 600; margin-right: 4px; }
+.filter-chip {
+  padding: 6px 14px; border-radius: 20px; border: 1px solid var(--border);
+  background: transparent; color: var(--txm); font-family: var(--f);
+  font-size: 0.75rem; font-weight: 600; cursor: pointer; transition: all 0.2s; white-space: nowrap;
+}
+.filter-chip:hover { border-color: var(--ac); color: var(--txd); }
+.filter-chip.on { border-color: var(--ac); background: var(--acs); color: var(--ac); }
+.filter-legend {
+  max-width: 720px; margin: 0 auto; padding: 2px 20px 14px;
+  display: flex; gap: 12px; flex-wrap: wrap;
+}
+.legend-item { display: flex; align-items: center; gap: 4px; font-size: 0.62rem; color: var(--txm); font-family: var(--m); }
+.legend-dot { width: 6px; height: 6px; border-radius: 50%; }
+.legend-dot.outdoor { background: var(--gn); }
+.legend-dot.indoor { background: var(--yl); }
+.legend-dot.low-light { background: var(--bl); }
+.legend-dot.action { background: var(--ac2); }
+
+/* ── SCENARIOS ── */
+.scenarios { max-width: 720px; margin: 0 auto; padding: 0 20px 40px; display: flex; flex-direction: column; gap: 6px; }
+
+/* ── CARD ── */
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; transition: background 0.25s, border-color 0.25s; }
+.card.open { background: var(--card-open); border-color: var(--border-hi); }
+.card-head {
+  padding: 14px 16px; display: flex; align-items: center; gap: 12px;
+  cursor: pointer; user-select: none; transition: background 0.15s;
+}
+.card-head:hover { background: rgba(255,255,255,.02); }
+.card-head:active { background: rgba(255,255,255,.04); }
+.card-icon {
+  font-size: 22px; width: 36px; height: 36px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--raised); border-radius: 8px; flex-shrink: 0;
+}
+.card-title-group { flex: 1; min-width: 0; }
+.card-name { font-size: 0.92rem; font-weight: 700; letter-spacing: -0.2px; }
+.card-brief { font-size: 0.72rem; color: var(--txm); margin-top: 1px; line-height: 1.3; }
+.card-chevron { width: 18px; height: 18px; flex-shrink: 0; color: var(--txm); transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+.card.open .card-chevron { transform: rotate(180deg); }
+.card-body { max-height: 0; overflow: hidden; transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+.card.open .card-body { max-height: 2200px; }
+.card-content { padding: 0 16px 18px; }
+
+/* Image */
+.card-img-wrap { width: 100%; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: var(--raised); margin-bottom: 14px; }
+.card-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.card-img-placeholder {
+  width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+  color: var(--txm); font-size: 0.75rem; font-family: var(--m);
+  background: linear-gradient(135deg, var(--raised) 0%, #1a1a22 100%);
+}
+.card-img-placeholder::before { content: '📷'; font-size: 28px; margin-right: 8px; }
+
+/* Tags */
+.card-tags { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 12px; }
+.tag { padding: 3px 9px; border-radius: 12px; font-size: 0.65rem; font-weight: 600; font-family: var(--m); border: 1px solid var(--border); color: var(--txm); }
+.tag.indoor { border-color: rgba(232,200,64,.2); color: var(--yl); background: rgba(232,200,64,.05); }
+.tag.outdoor { border-color: rgba(64,216,128,.2); color: var(--gn); background: rgba(64,216,128,.05); }
+.tag.low-light { border-color: rgba(72,136,232,.2); color: var(--bl); background: rgba(72,136,232,.05); }
+.tag.action { border-color: rgba(232,101,58,.2); color: var(--ac2); background: var(--acs); }
+
+/* TLDR */
+.tldr {
+  padding: 10px 13px; margin-bottom: 14px;
+  background: linear-gradient(135deg, rgba(64,200,216,.06) 0%, rgba(72,136,232,.03) 100%);
+  border: 1px solid rgba(64,200,216,.15); border-radius: 8px;
+  font-size: 0.84rem; font-weight: 600; line-height: 1.5;
+  color: var(--cy); font-family: var(--m);
+}
+.tldr::before { content: '⚡ '; }
+
+/* Settings */
+.settings-title { font-family: var(--m); font-size: 0.64rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1.2px; color: var(--ac); margin-bottom: 8px; }
+.settings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-bottom: 14px; }
+@media (min-width: 480px) { .settings-grid { grid-template-columns: 1fr 1fr 1fr; } }
+.setting { padding: 9px 11px; background: var(--raised); border-radius: 7px; border: 1px solid var(--border); }
+.setting-label { font-size: 0.65rem; color: var(--txm); margin-bottom: 2px; font-weight: 500; }
+.setting-value { font-family: var(--m); font-size: 0.82rem; font-weight: 600; color: var(--cy); }
+
+/* Why */
+.why-title { font-family: var(--m); font-size: 0.64rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1.2px; color: var(--ac); margin-bottom: 6px; }
+.why-text { font-size: 0.84rem; line-height: 1.7; color: var(--txd); margin-bottom: 14px; }
+
+/* Tip & Mistake */
+.tip-box { padding: 11px 13px; background: rgba(232,200,64,.06); border: 1px solid rgba(232,200,64,.12); border-radius: 8px; font-size: 0.8rem; line-height: 1.6; color: var(--txd); margin-bottom: 10px; }
+.tip-box strong { color: var(--yl); }
+.mistake-box { padding: 11px 13px; background: rgba(232,72,72,.05); border: 1px solid rgba(232,72,72,.1); border-radius: 8px; font-size: 0.8rem; line-height: 1.6; color: var(--txd); }
+.mistake-box strong { color: #e86060; }
+
+/* ── EXPLAINER BOXES ── */
+.explainer { max-width: 720px; margin: 0 auto; padding: 0 20px 14px; }
+.explainer-box { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+.explainer-header {
+  padding: 14px 16px 12px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 10px;
+  cursor: pointer; user-select: none; transition: background 0.15s;
+}
+.explainer-header:hover { background: rgba(255,255,255,.02); }
+.explainer-header-icon { font-size: 20px; }
+.explainer-header h2 { font-size: 0.94rem; font-weight: 700; letter-spacing: -0.3px; flex: 1; }
+.explainer-header .tag-info {
+  padding: 3px 10px; border-radius: 12px; font-size: 0.65rem; font-weight: 600; font-family: var(--m);
+  border: 1px solid rgba(64,200,216,.2); color: var(--cy); background: rgba(64,200,216,.06);
+}
+.explainer-chevron { width: 16px; height: 16px; color: var(--txm); transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+.explainer-box.open .explainer-chevron { transform: rotate(180deg); }
+.explainer-body { max-height: 0; overflow: hidden; transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+.explainer-box.open .explainer-body { max-height: 2000px; }
+.explainer-content { padding: 16px; }
+.explainer-content p { font-size: 0.84rem; line-height: 1.7; color: var(--txd); margin-bottom: 12px; }
+.explainer-content p:last-child { margin-bottom: 0; }
+.explainer-content strong { color: var(--tx); }
+.explainer-content em { color: var(--cy); font-style: normal; font-weight: 600; font-family: var(--m); font-size: 0.82rem; }
+
+.rule-table, .wb-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.82rem; }
+.rule-table th, .wb-table th {
+  text-align: left; padding: 8px 11px; background: var(--raised);
+  border: 1px solid var(--border); font-family: var(--m);
+  font-size: 0.68rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px; color: var(--txm);
+}
+.rule-table td, .wb-table td { padding: 8px 11px; border: 1px solid var(--border); color: var(--txd); }
+.rule-table td:nth-child(2) { font-family: var(--m); font-weight: 600; color: var(--cy); }
+.rule-table td:nth-child(3) { font-family: var(--m); font-weight: 600; color: var(--gn); }
+.wb-table td:first-child { font-weight: 600; color: var(--tx); }
+.wb-table td:nth-child(2) { font-family: var(--m); font-weight: 600; color: var(--cy); }
+.rule-table tr:nth-child(even) td, .wb-table tr:nth-child(even) td { background: rgba(255,255,255,.01); }
+
+.explainer-note {
+  padding: 10px 13px; background: rgba(232,101,58,.05); border: 1px solid rgba(232,101,58,.12);
+  border-radius: 8px; font-size: 0.8rem; line-height: 1.6; color: var(--txd); margin-top: 12px;
+}
+.explainer-note strong { color: var(--ac); }
+
+/* ── FOOTER ── */
+.footer { max-width: 720px; margin: 0 auto; padding: 8px 20px 40px; text-align: center; }
+.footer p { font-size: 0.72rem; color: var(--txm); font-family: var(--m); }
+
+/* ── ANIMATION ── */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.card { animation: fadeUp 0.4s ease-out both; }
+.card:nth-child(1){animation-delay:.05s}.card:nth-child(2){animation-delay:.08s}.card:nth-child(3){animation-delay:.11s}.card:nth-child(4){animation-delay:.14s}.card:nth-child(5){animation-delay:.17s}.card:nth-child(6){animation-delay:.2s}.card:nth-child(7){animation-delay:.23s}.card:nth-child(8){animation-delay:.26s}.card:nth-child(9){animation-delay:.29s}.card:nth-child(10){animation-delay:.32s}.card:nth-child(11){animation-delay:.35s}
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="header-icon">🎬</div>
+    <div>
+      <h1>Camera Setup Guide</h1>
+      <div class="sub">Year 11 ATAR MPA — On-Set Quick Reference</div>
+    </div>
+
+  </div>
+</div>
+
+<div class="intro">
+  <p>A quick reference for setting up your Canon 70D, 80D or 90D for common filming scenarios. Tap any scenario to see <strong>recommended settings</strong>, <strong>why they work</strong>, and <strong>common mistakes to avoid</strong>. All settings assume a 25fps PAL timeline unless stated otherwise.</p>
+  <p>Each card has a <strong style="color:var(--cy)">⚡ quick answer</strong> at the top if you're in a hurry on set, and a detailed explanation underneath if you want to understand the reasoning.</p>
+</div>
+
+<div class="audio-reminder">
+  <div class="audio-box">
+    <span class="audio-icon">🎙️</span>
+    <span><strong>Audio reminder:</strong> Before you roll, check your audio levels and confirm external mics are connected and recording. Poor audio ruins more student films than camera settings do — and it's harder to fix in post.</span>
+  </div>
+</div>
+
+<div class="filter-area">
+  <div class="filter-row">
+    <span class="filter-label">Filter:</span>
+    <button class="filter-chip on" data-filter="all" onclick="setFilter('all')">All</button>
+    <button class="filter-chip" data-filter="outdoor" onclick="setFilter('outdoor')">Outdoor</button>
+    <button class="filter-chip" data-filter="indoor" onclick="setFilter('indoor')">Indoor</button>
+    <button class="filter-chip" data-filter="low-light" onclick="setFilter('low-light')">Low Light</button>
+    <button class="filter-chip" data-filter="action" onclick="setFilter('action')">Action</button>
+  </div>
+</div>
+<div class="filter-legend">
+  <div class="legend-item"><div class="legend-dot outdoor"></div>Outdoor</div>
+  <div class="legend-item"><div class="legend-dot indoor"></div>Indoor</div>
+  <div class="legend-item"><div class="legend-dot low-light"></div>Low Light</div>
+  <div class="legend-item"><div class="legend-dot action"></div>Action</div>
+</div>
+
+<div class="scenarios" id="scenarios"></div>
+
+<!-- 180° SHUTTER RULE -->
+<div class="explainer">
+  <div class="explainer-box open" id="ex180">
+    <div class="explainer-header" onclick="toggleExplainer('ex180')">
+      <span class="explainer-header-icon">🎬</span>
+      <h2>The 180° Shutter Rule — Explained Simply</h2>
+      <span class="tag-info">Key Concept</span>
+      <svg class="explainer-chevron" viewBox="0 0 20 20"><path d="M5 7l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="explainer-body">
+      <div class="explainer-content">
+        <p>You'll see "1/50 shutter at 25fps" throughout this guide. Here's why.</p>
+        <p>Old film cameras had a <strong>rotating disc shutter</strong> — a spinning blade in front of the film. When the opening was half the circle (180°), each frame was exposed for <strong>half the time between frames</strong>. This created the natural-looking motion blur audiences associate with cinema.</p>
+        <p><strong>The rule: set shutter speed to double your frame rate.</strong> That's it. The maths: <em>1 ÷ (fps × 2)</em>.</p>
+        <table class="rule-table">
+          <tr><th>Frame Rate</th><th>Ideal Shutter</th><th>On Canon, Use</th></tr>
+          <tr><td>24fps</td><td>1/48</td><td>1/50</td></tr>
+          <tr><td>25fps (PAL)</td><td>1/50</td><td>1/50</td></tr>
+          <tr><td>30fps</td><td>1/60</td><td>1/60</td></tr>
+          <tr><td>50fps (slow-mo)</td><td>1/100</td><td>1/125</td></tr>
+          <tr><td>60fps (slow-mo)</td><td>1/120</td><td>1/125</td></tr>
+        </table>
+        <p><strong>Faster shutter</strong> than the rule (e.g. 1/250 at 25fps) → movement looks <strong>sharp but staccato and jittery</strong>. Deliberate creative choice for action, but wrong for dialogue.</p>
+        <p><strong>Slower shutter</strong> than the rule (e.g. 1/25 at 25fps) → movement becomes <strong>smeary and blurred</strong>. Looks amateurish. Avoid.</p>
+        <div class="explainer-note">
+          <strong>Memory trick:</strong> Double your frame rate, put "1/" in front. 25fps → 1/50. 50fps → 1/100. Done.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WHITE BALANCE -->
+<div class="explainer">
+  <div class="explainer-box" id="exWB">
+    <div class="explainer-header" onclick="toggleExplainer('exWB')">
+      <span class="explainer-header-icon">🎨</span>
+      <h2>White Balance — Don't Forget This</h2>
+      <span class="tag-info">Quick Reference</span>
+      <svg class="explainer-chevron" viewBox="0 0 20 20"><path d="M5 7l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="explainer-body">
+      <div class="explainer-content">
+        <p>White balance tells the camera what "white" looks like under your lighting. Get it wrong and your footage will have an <strong>orange, blue, or green colour cast</strong> that's difficult to fix properly in post.</p>
+        <table class="wb-table">
+          <tr><th>Lighting</th><th>WB Preset</th><th>Kelvin</th></tr>
+          <tr><td>☀️ Daylight / outdoors</td><td>Daylight ☀️</td><td>~5500K</td></tr>
+          <tr><td>⛅ Overcast / shade</td><td>Cloudy ☁️</td><td>~6500K</td></tr>
+          <tr><td>💡 Fluorescent (classroom)</td><td>Fluorescent 📏</td><td>~4000K</td></tr>
+          <tr><td>🔶 Tungsten (warm bulbs)</td><td>Tungsten 💡</td><td>~3200K</td></tr>
+          <tr><td>🌅 Golden hour</td><td>Daylight ☀️</td><td>~5500K (keep the warmth)</td></tr>
+          <tr><td>🌃 Night / mixed light</td><td>Custom WB</td><td>Match dominant source</td></tr>
+        </table>
+        <p><strong>Custom white balance</strong> is the most accurate: hold a white or grey card under your lighting, fill the frame, and set custom WB from that image. Takes 20 seconds.</p>
+        <p><strong>Reset white balance every time the light source changes</strong> — moving from a classroom to outside is the most commonly forgotten one.</p>
+        <div class="explainer-note">
+          <strong>Quick check:</strong> If footage looks orange → WB is too warm. If it looks blue → WB is too cool. When in doubt, Auto WB is better than the wrong preset.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  <p>Canon 70D / 80D / 90D · EF 50mm f/1.8 STM · EF-S 18–135mm f/3.5–5.6 IS</p>
+  <p style="margin-top:4px">Mr Clarke — Sacred Heart College MPA</p>
+</div>
+
+<script>
+const SCENARIOS = [
+  {
+    id: 'dialogue', icon: '🗣️', name: 'Dialogue / Conversation',
+    brief: 'Two-shot, over-the-shoulder, or mid-shot of characters talking',
+    tags: ['indoor', 'outdoor'], image: 'images/dialogue.jpg',
+    tldr: 'Set the 50mm to f/2.8, shutter 1/50, and adjust ISO until the meter centres.',
+    settings: { 'Lens': '50mm f/1.8', 'Aperture': 'f/2.8 – f/4', 'Shutter': '1/50', 'FPS': '25fps', 'ISO': '100–400 outdoor<br>800–1600 indoor', 'Focal': '50mm' },
+    why: `<strong>f/2.8 is the sweet spot</strong> — enough background separation to focus attention on characters, but enough depth to keep both eyes sharp if someone shifts. At f/1.8, a small lean throws the face out of focus. The <strong>50mm on crop (~80mm equivalent)</strong> gives a natural, flattering perspective. <strong>1/50 at 25fps</strong> (180° rule) ensures natural motion blur on gestures and lip movements.`,
+    tip: `For over-the-shoulder shots, f/2.8 keeps the shoulder soft while the face stays sharp. If your actor moves a lot, use f/4. Keep the background 2–3m behind the subject for maximum separation.`,
+    mistake: `Don't use f/1.8 for dialogue unless the actor is completely still. Students lose shots every year to focus drift. f/2.8 is cinematic with a safety margin.`
+  },
+  {
+    id: 'closeup', icon: '👁️', name: 'Close-Up / Reaction Shot',
+    brief: 'Tight framing on a face, hands, or a key object',
+    tags: ['indoor', 'outdoor'], image: 'images/closeup.jpg',
+    tldr: 'Use the 50mm at f/1.8 for faces or f/2.8 for objects. Manual focus only. Shutter 1/50.',
+    settings: { 'Lens': '50mm f/1.8', 'Aperture': 'f/1.8 – f/2.8', 'Shutter': '1/50', 'FPS': '25fps', 'ISO': '100–400 outdoor<br>800–1600 indoor', 'Focal': '50mm' },
+    why: `This is where <strong>f/1.8 shines</strong>. Shallow DoF melts the background and locks attention onto the detail. At f/1.8 on a close-up, depth of field is <strong>only 2–5cm</strong> — cinematic but demands precise focus. For object inserts (a letter, a phone), <strong>f/2.8 gives breathing room</strong>.`,
+    tip: `Focus on the near eye for faces. Use manual focus — magnify the live view, nail it, then roll. Move the subject into the focal plane rather than trying to rack focus.`,
+    mistake: `Don't rely on autofocus at f/1.8 on a close-up. It will hunt and drift. Switch to manual. A soft close-up is unusable.`
+  },
+  {
+    id: 'establishing', icon: '🏫', name: 'Establishing / Wide Shot',
+    brief: 'Full location context — school grounds, a street, a room',
+    tags: ['outdoor'], image: 'images/establishing.jpg',
+    tldr: 'Kit lens at 18mm, f/8, shutter 1/50, ISO 100–400. Everything should be sharp.',
+    settings: { 'Lens': '18–135mm kit', 'Aperture': 'f/8 – f/11', 'Shutter': '1/50', 'FPS': '25fps', 'ISO': '100 – 400', 'Focal': '18 – 24mm' },
+    why: `Establishing shots need <strong>deep depth of field</strong> — the audience reads the whole frame for location cues. <strong>f/8–f/11</strong> is the sharpest range and gives deep focus. <strong>18–24mm on the kit lens</strong> captures the full scope of a location — the kit lens is actually ideal here.`,
+    tip: `Hold the shot for 4–5 seconds so the audience can read the location. A slow pan or tilt adds gentle movement. Wide angles are forgiving of handheld shake.`,
+    mistake: `Don't use the 50mm for establishing shots (too narrow) or f/2.8 (blurry background defeats the purpose of showing location).`
+  },
+  {
+    id: 'chase', icon: '🏃', name: 'Chase / Action Sequence',
+    brief: 'Characters running, fighting, or moving fast through space',
+    tags: ['outdoor', 'indoor', 'action'], image: 'images/chase.jpg',
+    tldr: 'Kit lens wide (18–35mm), f/5.6–f/8, shutter 1/100–1/250 for sharp action. ISO as low as possible.',
+    settings: { 'Lens': '18–135mm kit', 'Aperture': 'f/5.6 – f/8', 'Shutter': '1/100 – 1/250', 'FPS': '25fps (or 50fps)', 'ISO': '100–400 daylight<br>800–1600 indoor', 'Focal': '18–35mm wide' },
+    why: `Action often <strong>intentionally breaks the 180° rule</strong> — faster shutter (1/100–1/250) gives a sharper, staccato edge to movement. <strong>f/5.6–f/8</strong> keeps focus forgiving when subjects move unpredictably. <strong>Wide-angle (18–35mm)</strong> exaggerates speed towards camera; telephoto compresses space. Use both in the edit.`,
+    tip: `Shoot coverage at 50fps for slow-motion replay of key impacts. Mix wide handheld with telephoto locked-off shots for variety.`,
+    mistake: `Don't shoot a chase at f/1.8 — you'll lose focus on every frame. Don't forget the aftermath and reactions — chases live or die in the edit.`
+  },
+  {
+    id: 'suspense', icon: '😰', name: 'Suspense / Tension',
+    brief: 'Building dread — a character alone, hearing a noise, sensing danger',
+    tags: ['indoor', 'low-light'], image: 'images/suspense.jpg',
+    tldr: '50mm at f/1.8–f/2.8, shutter 1/50, underexpose by half a stop. Let the shadows do the work.',
+    settings: { 'Lens': '50mm f/1.8', 'Aperture': 'f/1.8 – f/2.8', 'Shutter': '1/50', 'FPS': '24 or 25fps', 'ISO': '400–1600 indoor<br>1600–3200 low light', 'Focal': '50mm' },
+    why: `Shallow DoF at <strong>f/1.8–f/2.8 creates unease</strong> — the audience senses something in the blurred background but can't make it out. The 50mm on crop (~80mm) <strong>compresses space, making threats feel closer</strong>. Keep the 180° rule (1/50) for smooth, creeping motion. <strong>24fps</strong> adds a subtle dreamlike quality.`,
+    tip: `Try slow rack focuses between foreground and background to reveal information. Use negative space — subject on one side, blurred darkness on the other. Underexpose −0.5 to −1 stop for mood.`,
+    mistake: `Don't overlight suspense. Darkness is your tool. A slightly dark, clean image is more effective than a bright, noisy one.`
+  },
+  {
+    id: 'walking', icon: '🚶', name: 'Walking & Talking',
+    brief: 'Characters moving through a space while in conversation',
+    tags: ['outdoor', 'indoor'], image: 'images/walking-talking.jpg',
+    tldr: 'Kit lens at 24–35mm, f/4–f/5.6, shutter 1/50. Walk backwards ahead of your subjects.',
+    settings: { 'Lens': '18–135mm kit', 'Aperture': 'f/4 – f/5.6', 'Shutter': '1/50', 'FPS': '25fps', 'ISO': '100–400 outdoor<br>800–1600 indoor', 'Focal': '24 – 35mm' },
+    why: `<strong>f/4–f/5.6</strong> gives forgiving DoF — at f/2.8, two people walking side by side will be at different distances and one will always be soft. <strong>24–35mm on the kit lens</strong> frames two people comfortably while walking backwards, without extreme distortion. The kit lens IS helps with handheld movement.`,
+    tip: `Walk backwards ahead of subjects, matching their pace. Have a spotter behind you. Use 24mm in narrow corridors, 35mm in open spaces. Practise the walk before you roll.`,
+    mistake: `Don't use the 50mm for walk-and-talk — the narrow field of view means you'll constantly lose framing. The kit lens at 24–35mm is the right tool.`
+  },
+  {
+    id: 'interview', icon: '🎤', name: 'Interview (Sit-Down)',
+    brief: 'Static subject talking to camera or an off-screen interviewer',
+    tags: ['indoor', 'outdoor'], image: 'images/interview.jpg',
+    tldr: '50mm at f/2.8, shutter 1/50. Pull the subject away from the wall. Lock focus on the near eye.',
+    settings: { 'Lens': '50mm f/1.8', 'Aperture': 'f/2.8 – f/4', 'Shutter': '1/50', 'FPS': '25fps', 'ISO': '100–400 outdoor<br>800–1600 indoor', 'Focal': '50mm' },
+    why: `<strong>f/2.8–f/4</strong> gives clean background separation without making focus critical. The <strong>50mm on crop (~80mm)</strong> is the classic interview lens — it flattens features gently, which is more flattering than a wide angle. Background separation is what makes interviews look professional.`,
+    tip: `Keep the background 2–3m behind the subject — distance does more for blur than aperture. If the subject is very animated, use f/4 for safety.`,
+    mistake: `Don't place your subject against a wall — there'll be no separation. Pull them forward into the room and let the background fall away.`
+  },
+  {
+    id: 'lowlight', icon: '🕯️', name: 'Low-Light Interior',
+    brief: 'Dimly lit rooms — practical lamps, candles, window light',
+    tags: ['indoor', 'low-light'], image: 'images/low-light.jpg',
+    tldr: '50mm at f/1.8, shutter 1/50 (don\'t go slower). ISO 1600–3200 on the 90D. Accept a slightly dark image.',
+    settings: { 'Lens': '50mm f/1.8', 'Aperture': 'f/1.8 – f/2.8', 'Shutter': '1/50', 'FPS': '25fps', 'ISO': '1600–3200 (90D)<br>800–1600 (70D)', 'Focal': '50mm' },
+    why: `The <strong>50mm f/1.8 gathers four times more light</strong> than the kit lens at f/5.6 — two full stops. This keeps ISO manageable. <strong>Don't slow the shutter below 1/50</strong> — the motion blur looks amateurish and can't be fixed in post. On the 90D, ISO 3200 is usable. On the 70D, stay at 1600 or below. A dark, clean image is easier to fix than a bright, noisy one.`,
+    tip: `Position subjects near practical light sources — desk lamps, windows, phone screens. Even a single desk lamp looks beautiful with the right subject placement.`,
+    mistake: `Don't use the kit lens in low light. At 50mm it maxes out at f/5.6, forcing ISO into the thousands. The 50mm f/1.8 was made for this.`
+  },
+  {
+    id: 'night', icon: '🌃', name: 'Night Exterior',
+    brief: 'Outside at night — street scenes, car parks, moonlit settings',
+    tags: ['outdoor', 'low-light'], image: 'images/night.webp',
+    tldr: '50mm wide open at f/1.8, shutter 1/50, ISO 3200–6400. Underexpose 1–2 stops — night should look dark.',
+    settings: { 'Lens': '50mm f/1.8', 'Aperture': 'f/1.8', 'Shutter': '1/50', 'FPS': '24 or 25fps', 'ISO': '3200–6400 (90D)<br>1600–3200 (70D)', 'Focal': '50mm' },
+    why: `The <strong>hardest scenario</strong>. Open the 50mm to f/1.8 — no room to stop down. Push ISO to 3200–6400 on the 90D. <strong>Accept 1–2 stops underexposure</strong> — a "correctly" exposed night scene looks fake. Let shadows go black and expose for the brightest element (a face near a street lamp, a phone screen).`,
+    tip: `Position subjects near practical light — street lamps, shop windows, headlights. Scout your location beforehand and plan blocking around the available light.`,
+    mistake: `Don't make night look like day. Embrace the darkness. Don't use the kit lens — at f/5.6 you'll need ISO 12800+, which looks terrible on every camera body.`
+  },
+  {
+    id: 'slowmo', icon: '🐌', name: 'Slow-Motion Insert',
+    brief: 'A dramatic moment captured in slow motion — 50% speed or slower',
+    tags: ['indoor', 'outdoor', 'action'], image: 'images/slow-motion.jpg',
+    tldr: 'Switch to 50fps, shutter 1/125, open the aperture wide. Budget for one extra stop of light.',
+    settings: { 'Lens': '50mm or kit lens', 'Aperture': 'As wide as possible', 'Shutter': '1/125 (at 50fps)', 'FPS': '50fps (50% speed)', 'ISO': 'May need +1 stop<br>vs normal shooting', 'Focal': 'Depends on shot' },
+    why: `For 50% slow motion on a 25fps timeline, <strong>shoot at 50fps</strong>. The 180° rule demands 1/100 (use <strong>1/125 on Canon</strong>). You <strong>lose about one stop of light</strong> vs 25fps — open the aperture and accept a moderate ISO bump. The effect is usually worth the noise trade-off.`,
+    tip: `Plan slow-mo in advance — don't shoot everything at 50fps. Identify the 2–3 moments that benefit (an impact, a reaction, a reveal). A 10-second event becomes 20 seconds at 50% speed.`,
+    mistake: `Don't forget to switch back to 25fps afterwards. Students regularly shoot entire scenes at 50fps by accident — normal speed but with a harsh, staccato shutter look.`
+  },
+  {
+    id: 'handheld', icon: '📹', name: 'Handheld / Documentary Coverage',
+    brief: 'Run-and-gun event coverage with unpredictable conditions',
+    tags: ['outdoor', 'indoor'], image: 'images/handheld.jpg',
+    tldr: 'Kit lens at 35–50mm, f/5.6–f/8, shutter 1/50, ISO 400–800. Set it and leave it.',
+    settings: { 'Lens': '18–135mm kit', 'Aperture': 'f/5.6 – f/8', 'Shutter': '1/50', 'FPS': '25fps', 'ISO': '100–400 outdoor<br>400–800 overcast', 'Focal': '35 – 50mm' },
+    why: `Run-and-gun is about <strong>reliability over beauty</strong>. <strong>f/5.6–f/8</strong> gives forgiving focus. The kit lens at <strong>35–50mm</strong> is ideal: wide enough for context, tight enough for detail, and the zoom lets you reframe without moving. The IS helps with handheld shake. You can zoom to 135mm for a quick close-up without swapping lenses.`,
+    tip: `Set up before the event and don't touch settings unless light changes dramatically. Shoot wide for context first, then zoom for details. Get more footage than you think you need.`,
+    mistake: `Don't shoot documentary at f/1.8 on the 50mm — you'll miss focus constantly and can't zoom out when something unexpected happens.`
+  }
+];
+
+/* ── BUILD ── */
+function buildCards() {
+  document.getElementById('scenarios').innerHTML = SCENARIOS.map((s, i) => `
+    <div class="card" data-id="${s.id}" data-tags="${s.tags.join(' ')}" onclick="toggleCard(this)">
+      <div class="card-head">
+        <div class="card-icon">${s.icon}</div>
+        <div class="card-title-group">
+          <div class="card-name">${s.name}</div>
+          <div class="card-brief">${s.brief}</div>
+        </div>
+        <svg class="card-chevron" viewBox="0 0 20 20"><path d="M5 7l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="card-body"><div class="card-content">
+        <div class="card-img-wrap">
+          <img class="card-img" src="${s.image}" alt="${s.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="card-img-placeholder" style="display:none">Image: ${s.image}</div>
+        </div>
+        <div class="card-tags">${s.tags.map(t => `<span class="tag ${t}">${t.replace('-', ' ')}</span>`).join('')}</div>
+        <div class="tldr">${s.tldr}</div>
+        <div class="settings-title">Recommended Settings</div>
+        <div class="settings-grid">${Object.entries(s.settings).map(([k, v]) => `<div class="setting"><div class="setting-label">${k}</div><div class="setting-value">${v}</div></div>`).join('')}</div>
+        <div class="why-title">Why These Settings Work</div>
+        <div class="why-text">${s.why}</div>
+        <div class="tip-box"><strong>💡 Pro Tip:</strong> ${s.tip}</div>
+        <div class="mistake-box"><strong>⚠️ Common Mistake:</strong> ${s.mistake}</div>
+      </div></div>
+    </div>
+  `).join('');
+}
+
+function toggleCard(card) {
+  const wasOpen = card.classList.contains('open');
+  document.querySelectorAll('.card.open').forEach(c => { if (c !== card) c.classList.remove('open'); });
+  card.classList.toggle('open', !wasOpen);
+  if (!wasOpen) setTimeout(() => card.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+}
+
+function toggleExplainer(id) {
+  document.getElementById(id).classList.toggle('open');
+}
+
+function setFilter(filter) {
+  document.querySelectorAll('.filter-chip').forEach(c => c.classList.toggle('on', c.dataset.filter === filter));
+  document.querySelectorAll('.card').forEach(card => {
+    card.style.display = (filter === 'all' || card.dataset.tags.includes(filter)) ? '' : 'none';
+  });
+  document.querySelectorAll('.card.open').forEach(c => c.classList.remove('open'));
+}
+
+buildCards();
+</script>
+</body>
+</html>
